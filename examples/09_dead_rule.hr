@@ -1,0 +1,8 @@
+// VALID (warning W102): impossible condition, rule can never fire
+rule impossible:
+  when living.temp > 80 F and living.temp < 70 F
+  then set living.fan = on;
+
+rule humid_fan:
+  when living.humidity > 65% or (living.temp > 80 F and not living.window == open)
+  then set living.fan = on;

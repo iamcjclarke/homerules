@@ -1,0 +1,8 @@
+lark>=1.1
+pydantic>=2
+z3-solver
+networkx
+google-genai
+graphviz
+pyyaml
+pytest

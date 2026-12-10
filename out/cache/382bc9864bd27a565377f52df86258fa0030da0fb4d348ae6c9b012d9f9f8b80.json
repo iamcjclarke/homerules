@@ -1,0 +1,7 @@
+{
+ "text": "rule living_cool_on:\n  when time between 18:00 and 22:00 and living.temp > 65 F\n  then set living.ac = on, set living.heater = off, set living.thermostat = 65 F;\nrule living_cool_off:\n  when time between 18:00 and 22:00 and living.temp <= 65 F\n  then set living.ac = off, set living.heater = off;\nrule living_warm_on:\n  when not time between 18:00 and 22:00 and living.temp < 78 F and living.window == closed\n  then set living.heater = on, set living.ac = off, set living.thermostat = 78 F;\nrule living_warm_off:\n  when not time between 18:00 and 22:00 and living.temp >= 78 F\n  then set living.heater = off, set living.ac = off;\nrule safety_window_heater:\n  when living.window == open and living.heater == on\n  then set living.heater = off;\nrule safety_ac_heater:\n  when living.ac == on and living.heater == on\n  then set living.heater = off;",
+ "model": "gemini-3-flash-preview",
+ "prompt_tokens": 821,
+ "completion_tokens": 301,
+ "latency_s": 279.51
+}

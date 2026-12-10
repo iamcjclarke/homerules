@@ -1,0 +1,12 @@
+// MIXED: two valid security rules + one invalid clock time (E007)
+rule lock_at_night:
+  when time between 23:00 and 06:00
+  then set front.lock = locked, set porch.lights = 30%;
+
+rule porch_welcome:
+  when front.door == open and time between 18:00 and 23:00
+  then set porch.lights = 100%;
+
+rule bad_clock:
+  when time between 25:00 and 07:00
+  then set porch.lights = 0%;

@@ -1,0 +1,7 @@
+{
+ "text": "rule night_hallway_motion:\n  when motion in hallway and time between 22:00 and 06:00\n  then set hallway.lights = 20%;",
+ "model": "gemini-3-flash-preview",
+ "prompt_tokens": 819,
+ "completion_tokens": 42,
+ "latency_s": 7.12
+}

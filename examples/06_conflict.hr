@@ -1,0 +1,8 @@
+// INVALID E010: both rules can fire at 22:30 when it is 76 °F and set the thermostat differently
+rule evening_cool:
+  when time between 18:00 and 23:00 and living.temp > 75 F
+  then set living.thermostat = 65 F;
+
+rule night_warm:
+  when time between 22:00 and 06:00
+  then set living.thermostat = 78 F;

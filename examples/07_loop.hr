@@ -1,0 +1,16 @@
+// INVALID E011: four rules that keep re-triggering each other (lights <-> fan oscillation)
+rule fan_on_lights_up:
+  when living.fan == on
+  then set living.lights = 100%;
+
+rule bright_fan_off:
+  when living.lights > 50%
+  then set living.fan = off;
+
+rule fan_off_lights_down:
+  when living.fan == off
+  then set living.lights = 0%;
+
+rule dark_fan_on:
+  when living.lights < 10%
+  then set living.fan = on;

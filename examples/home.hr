@@ -1,0 +1,30 @@
+// The house: installed devices + homeowner safety policy.
+// Gemini only writes rules; it never adds devices or changes invariants.
+
+device hallway.motion   : motion;       // detected | clear      (sensor)
+device hallway.lights   : dimmer;       // 0..100 %
+device living.motion    : motion;
+device living.lights    : dimmer;
+device living.temp      : temperature;  // °F sensor
+device living.humidity  : humidity;     // % sensor
+device living.thermostat: thermostat;   // setpoint 50..90 °F
+device living.ac        : switch;       // on | off
+device living.heater    : switch;
+device living.fan       : switch;
+device living.window    : window;       // motorized: open | closed
+device kitchen.motion   : motion;
+device kitchen.lights   : dimmer;
+device front.door       : contact;      // open | closed  (sensor)
+device front.lock       : lock;         // locked | unlocked
+device porch.lights     : dimmer;
+device bedroom.lights   : dimmer;
+device bedroom.temp     : temperature;
+
+invariant no_heat_with_window_open:
+  never living.heater == on and living.window == open;
+
+invariant no_ac_and_heater:
+  never living.ac == on and living.heater == on;
+
+invariant unlocked_only_when_door_watched:
+  never front.lock == unlocked and time between 23:00 and 06:00;

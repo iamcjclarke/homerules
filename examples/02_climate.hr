@@ -1,0 +1,12 @@
+// VALID: AC on when hot, heater on when cold — with the window guard the invariant requires
+rule cool_down:
+  when living.temp >= 78 F and living.window == closed
+  then set living.ac = on, set living.heater = off;
+
+rule warm_up:
+  when living.temp <= 64 F and living.window == closed
+  then set living.heater = on, set living.ac = off;
+
+rule comfy:
+  when living.temp > 64 F and living.temp < 78 F
+  then set living.ac = off, set living.heater = off;

@@ -1,0 +1,12 @@
+// INVALID: E003 number for switch, E006 write to sensor, E005 out of range, E008 bad state, E001 unknown device
+rule bad_types:
+  when living.motion == detected
+  then set living.ac = 50%, set living.temp = 70 F;
+
+rule too_bright:
+  when motion in kitchen
+  then set kitchen.lights = 150%, set front.lock = open;
+
+rule ghost:
+  when garage.motion == detected
+  then set garage.lights = 80%;

@@ -1,0 +1,12 @@
+[
+  {"time": "07:00", "device": "living.temp", "value": 63},
+  {"time": "07:15", "device": "kitchen.motion", "value": "detected"},
+  {"time": "09:30", "device": "living.temp", "value": 70},
+  {"time": "14:00", "device": "living.temp", "value": 81},
+  {"time": "18:30", "device": "front.door", "value": "open"},
+  {"time": "18:31", "device": "front.door", "value": "closed"},
+  {"time": "20:00", "device": "living.temp", "value": 72},
+  {"time": "22:45", "device": "hallway.motion", "value": "detected"},
+  {"time": "22:50", "device": "hallway.motion", "value": "clear"},
+  {"time": "23:30", "device": "living.temp", "value": 62}
+]

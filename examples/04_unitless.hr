@@ -1,0 +1,4 @@
+// INVALID E004: unitless threshold (is 100 Fahrenheit or Celsius?)
+rule too_hot:
+  when living.temp > 100
+  then set living.ac = on;

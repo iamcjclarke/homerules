@@ -1,0 +1,8 @@
+// VALID: dim hallway lights at night when motion is seen
+rule night_hall_lights:
+  when motion in hallway and time between 22:00 and 06:00
+  then set hallway.lights = 20%;
+
+rule hall_lights_off:
+  when hallway.motion == clear
+  then set hallway.lights = 0%;

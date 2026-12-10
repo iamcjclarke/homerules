@@ -1,0 +1,9 @@
+// INVALID E012: heater can turn on while the window is open (violates homeowner policy)
+rule cold_heat:
+  when living.temp < 62 F
+  then set living.heater = on;
+
+// INVALID E012: unlocks the door at night
+rule auto_unlock:
+  when front.door == closed and motion in hallway
+  then set front.lock = unlocked;

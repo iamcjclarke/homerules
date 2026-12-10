@@ -1,0 +1,8 @@
+// VALID (warning): Celsius thresholds are auto-converted to °F
+rule bedroom_hot_fan:
+  when bedroom.temp > 26 C
+  then set living.fan = on;
+
+rule set_eco_setpoint:
+  when time between 09:00 and 17:00
+  then set living.thermostat = 20 C;

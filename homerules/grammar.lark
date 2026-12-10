@@ -1,0 +1,58 @@
+// HomeRules — a reactive smart-home automation DSL
+// Parsed with Lark (LALR(1), contextual lexer).
+//
+//   program      ::= { device_decl | rule | invariant }
+//   device_decl  ::= "device" ref ":" NAME ";"
+//   rule         ::= "rule" NAME ":" "when" cond "then" action { "," action } ";"
+//   invariant    ::= "invariant" NAME ":" "never" cond ";"
+//   cond         ::= and_cond { "or" and_cond }
+//   and_cond     ::= not_cond { "and" not_cond }
+//   not_cond     ::= "not" not_cond | atom | "(" cond ")"
+//   atom         ::= "motion" "in" NAME                 (sugar: NAME.motion == detected)
+//                  | "time" "between" TIME "and" TIME
+//                  | ref CMP value
+//   action       ::= "set" ref "=" value
+//   ref          ::= NAME "." NAME                      (room.device)
+//   value        ::= NUMBER [ UNIT ] | NAME             (quantity | state)
+//
+// Precedence: not > and > or. "and"/"or" are left-associative (n-ary in the AST).
+
+start: item*
+
+?item: device_decl
+     | rule
+     | invariant
+
+device_decl: "device" ref ":" NAME ";"
+rule: "rule" NAME ":" "when" cond "then" action ("," action)* ";"
+invariant: "invariant" NAME ":" "never" cond ";"
+
+?cond: and_cond
+     | and_cond ("or" and_cond)+      -> or_
+?and_cond: not_cond
+         | not_cond ("and" not_cond)+ -> and_
+?not_cond: "not" not_cond             -> not_
+         | atom
+         | "(" cond ")"
+
+?atom: "motion" "in" NAME                  -> motion_in
+     | "time" "between" TIME "and" TIME    -> time_between
+     | ref CMP value                       -> compare
+
+action: "set" ref "=" value
+ref: NAME "." NAME
+
+?value: NUMBER UNIT?   -> quantity
+      | NAME           -> state
+
+CMP: "==" | "!=" | "<=" | ">=" | "<" | ">"
+UNIT: "%" | /°?F\b/ | /°?C\b/
+TIME: /\d{1,2}:\d{2}/
+// keywords are reserved (except "motion"/"time", which are also device names)
+NAME: /(?!(?:and|or|not|then|when|set|rule|device|invariant|never|between|in)\b)[a-z_][a-z0-9_]*/
+NUMBER: /-?\d+(\.\d+)?/
+
+COMMENT: /(\/\/|#)[^\n]*/
+%import common.WS
+%ignore WS
+%ignore COMMENT
